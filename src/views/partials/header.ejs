@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>PetBuddy Admin - <%= typeof title !=='undefined' ? title : 'Hệ thống quản lý' %>
+    </title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        .sidebar-active {
+            background-color: rgba(59, 130, 246, 0.1);
+            border-left: 4px solid #3b82f6;
+            color: #3b82f6;
+        }
+    </style>
+</head>
+
+<body class="bg-gray-50 text-gray-800">
+    <div class="flex min-h-screen">
+        <!-- BEGIN: Sidebar -->
+        <aside class="w-64 bg-white border-r border-gray-200 flex-shrink-0 hidden md:flex flex-col">
+            <div class="p-6 border-b border-gray-100">
+                <h1 class="text-xl font-bold text-blue-600 flex items-center gap-2">
+                    <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <path
+                            d="M14 10h4.757c1.246 0 2.243 1.054 2.243 2.352V19c0 1.298-.997 2.352-2.243 2.352H5.243C3.997 21.352 3 20.298 3 19v-6.648c0-1.298.997-2.352 2.243-2.352H10M14 10V4.352C14 3.054 12.997 2 11.75 2H10m4 8v11m-4-11V4.352C10 3.054 11.003 2 12.25 2H13.75C15 2 16 3.054 16 4.352V10"
+                            stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+                    </svg>
+                    PetBuddy Admin
+                </h1>
+            </div>
+            <nav class="flex-1 mt-6 px-4 space-y-1 overflow-y-auto">
+                <a class="flex items-center px-4 py-3 text-sm font-medium transition-colors <%= typeof activePage !== 'undefined' && activePage === 'dashboard' ? 'sidebar-active' : 'text-gray-600 hover:bg-gray-50 hover:text-blue-600' %>"
+                    href="/">
+                    <svg class="h-5 w-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <path
+                            d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"
+                            stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+                    </svg>
+                    Bảng điều khiển
+                </a>
+                <a class="flex items-center px-4 py-3 text-sm font-medium transition-colors <%= typeof activePage !== 'undefined' && activePage === 'buddy' ? 'sidebar-active' : 'text-gray-600 hover:bg-gray-50 hover:text-blue-600' %>"
+                    href="/admin/buddy/list">
+                    <svg class="h-5 w-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <path
+                            d="M14 10h4.757c1.246 0 2.243 1.054 2.243 2.352V19c0 1.298-.997 2.352-2.243 2.352H5.243C3.997 21.352 3 20.298 3 19v-6.648c0-1.298.997-2.352 2.243-2.352H10"
+                            stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+                    </svg>
+                    Danh sách thú cưng
+                </a>
+                <a class="flex items-center px-4 py-3 text-sm font-medium transition-colors <%= typeof activePage !== 'undefined' && activePage === 'category' ? 'sidebar-active' : 'text-gray-600 hover:bg-gray-50 hover:text-blue-600' %>"
+                    href="/admin/category/list">
+                    <svg class="h-5 w-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4 6h16M4 12h16m-7 6h7" stroke-linecap="round" stroke-linejoin="round"
+                            stroke-width="2"></path>
+                    </svg>
+                    Quản lý danh mục
+                </a>
+            </nav>
+            <div class="p-4 border-t border-gray-100 text-xs text-gray-400 text-center">
+                © 2026 PetBuddy System
+            </div>
+        </aside>
+        <!-- END: Sidebar -->
+
+        <!-- BEGIN: Main Content Area -->
+        <main class="flex-1 flex flex-col min-w-0 overflow-hidden">
+            <!-- BEGIN: Top Bar -->
+            <header class="h-16 bg-white border-b border-gray-200 flex items-center justify-between px-8 z-10">
+                <div class="hidden md:block">
+                    <h2 class="text-lg font-semibold text-gray-800">
+                        <%= typeof title !=='undefined' ? title : 'Quản lý hệ thống' %>
+                    </h2>
+                </div>
+                <div class="flex items-center gap-4">
+                    <div class="flex items-center gap-3 pl-4 border-gray-200">
+                        <span class="text-sm font-medium text-gray-700">Quản trị viên</span>
+                        <div
+                            class="h-8 w-8 rounded-full bg-blue-500 flex items-center justify-center text-white font-bold text-xs">
+                            AD</div>
+                    </div>
+                </div>
+            </header>
+            <!-- END: Top Bar -->
+
+            <!-- BEGIN: Page Body -->
+            <div class="flex-1 overflow-y-auto p-8">
+                <!-- Flash Messages -->
+                <% if (success_msg && success_msg.length> 0) { %>
+                    <div
+                        class="mb-4 p-4 bg-green-50 border border-green-200 text-green-700 rounded-lg flex justify-between items-center">
+                        <span>
+                            <%= success_msg %>
+                        </span>
+                        <button onclick="this.parentElement.remove()"
+                            class="text-green-500 hover:text-green-700">&times;</button>
+                    </div>
+                    <% } %>
+                        <% if (error_msg && error_msg.length> 0) { %>
+                            <div
+                                class="mb-4 p-4 bg-red-50 border border-red-200 text-red-700 rounded-lg flex justify-between items-center">
+                                <span>
+                                    <%= error_msg %>
+                                </span>
+                                <button onclick="this.parentElement.remove()"
+                                    class="text-red-500 hover:text-red-700">&times;</button>
+                            </div>
+                            <% } %>

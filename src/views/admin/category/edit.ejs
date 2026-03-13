@@ -1,0 +1,37 @@
+<%- include('../../partials/header', { title: 'Chỉnh sửa danh mục' , activePage: 'category' }) %>
+
+    <div class="max-w-2xl mx-auto bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+        <div class="p-8 border-b border-gray-100 bg-yellow-50/50 flex justify-between items-center">
+            <div>
+                <h3 class="text-xl font-bold text-gray-900">Cập nhật thông tin</h3>
+                <p class="text-sm text-gray-500 mt-1">Thay đổi các thông tin cần thiết bên dưới.</p>
+            </div>
+            <a href="/admin/category/list" class="text-xs text-blue-600 hover:underline flex items-center font-medium">
+                <svg class="h-3 w-3 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path d="M11 15l-3-3m0 0l3-3m-3 3h8M3 12a9 9 0 1118 0 8.959 8.959 0 01-9 9m-9-9a8.959 8.959 0 019-9"
+                        stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+                </svg>
+                Quay lại
+            </a>
+        </div>
+        <form action="/admin/category/update/<%= category._id %>" method="POST" class="p-8 space-y-6">
+            <div class="space-y-2">
+                <label for="name" class="text-sm font-semibold text-gray-700">Tên danh mục <span
+                        class="text-red-500">*</span></label>
+                <input type="text" name="name" id="name" required value="<%= category.name %>"
+                    class="block w-full px-4 py-2 bg-gray-50 border border-gray-200 rounded-lg focus:ring-blue-500 focus:border-blue-500 text-sm">
+            </div>
+            <div class="space-y-2">
+                <label for="description" class="text-sm font-semibold text-gray-700">Mô tả</label>
+                <textarea name="description" id="description" rows="3"
+                    class="block w-full px-4 py-2 bg-gray-50 border border-gray-200 rounded-lg focus:ring-blue-500 focus:border-blue-500 text-sm"><%= category.description %></textarea>
+            </div>
+            <div class="pt-6 border-t border-gray-100 flex justify-end gap-3">
+                <button type="submit"
+                    class="px-10 py-2 text-sm font-medium text-white bg-yellow-600 rounded-lg hover:bg-yellow-700 shadow-md transition-all">Lưu
+                    thay đổi</button>
+            </div>
+        </form>
+    </div>
+
+    <%- include('../../partials/footer') %>
